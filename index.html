@@ -58,7 +58,7 @@ document.getElementById("bk").onclick=closeS;document.getElementById("x").onclic
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeS()});
 </script>
 <div class="connection"><span id="connectionStatus" role="status">Connecting to ordering API…</span> <button id="retryMenu" type="button">Retry</button></div><div class="orderbar"><button class="orderbtn" id="viewCart">Cart · 0 items · ₹0</button></div><dialog id="cartDialog"><h2>Your order</h2><button id="closeCart" type="button">Close</button><div id="cartLines"></div><p><strong id="cartTotal"></strong></p><label for="tableNo">Table number</label><input id="tableNo" maxlength="30" placeholder="Enter table number" required><p id="orderStatus" role="status"></p><button class="orderbtn" id="submitOrder">Place order</button></dialog><script>
-const API = 'http://localhost:5000';
+const API = 'https://boho-unplugged-backendd.5t67z7b7hb.workers.dev';
 const cart = new Map(); let liveMenu = [], busy = false, activeCategory = null, menuState = "loading";
 const $ = id => document.getElementById(id);
 const money = n => '₹'+Number(n).toFixed(2);
