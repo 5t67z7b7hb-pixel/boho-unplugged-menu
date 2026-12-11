@@ -69,23 +69,18 @@ function change(item,delta){if(busy)return;const qty=(cart.get(item.id)?.qty||0)
 const oldOpen=openS;
 function renderCategory(){
  if(activeCategory===null)return;
- const category=N[activeCategory], cat=liveMenu.find(c=>c.name===category);
- $('menuStatus').textContent=menuState==='ready'?'Select items to add to your cart.':'You can build your cart offline. Ordering requires a connection.';
+ const cat=liveMenu.find(c=>c.name===N[activeCategory]);
+ const status=$('menuStatus');
+ if(!cat){status.textContent=menuState==='loading'?'Loading ordering menu…':menuState==='error'?'Cannot connect to ordering API. Check backend and CORS, then retry.':'No available items in this category.';return;}
+ status.textContent='Tap + to add items to your cart.';
  const list=$('sl');list.replaceChildren();
- for(const x of D[category].items){
- const live=cat?.items.find(item=>item.name.trim().toLowerCase()===x[0].trim().toLowerCase());
- const item={id:category+'::'+x[0],name:x[0],price:Number(x[1]),liveId:live?.id};
- const li=document.createElement('li'),name=document.createElement('span'),price=document.createElement('b');name.textContent=item.name;price.textContent=money(item.price);
- const controls=document.createElement('span');controls.style.cssText='display:inline-flex;align-items:center;gap:5px;flex-shrink:0';
- function refresh(){controls.replaceChildren();const q=cart.get(item.id)?.qty||0;if(!q){controls.append(button('Add to Cart',()=>{change(item,1);refresh()}));}else{const qty=document.createElement('span');qty.textContent=q;controls.append(button('−',()=>{change(item,-1);refresh()}),qty,button('+',()=>{change(item,1);refresh()}));}}
- refresh();li.append(name,price,controls);list.append(li);
- }
+ for(const item of cat.items){const li=document.createElement('li'),name=document.createElement('span'),price=document.createElement('b');name.textContent=item.name;price.textContent=money(item.price);const qty=document.createElement('span');qty.textContent=cart.get(item.id)?.qty||0;const adjust=delta=>{change(item,delta);qty.textContent=cart.get(item.id)?.qty||0;};li.append(name,price,button('−',()=>adjust(-1)),qty,button('+',()=>adjust(1)));list.append(li);}
 }
 openS=function(i){activeCategory=i;oldOpen(i);renderCategory();};
 function showCart(){closeS();$('orderStatus').textContent='';$('cartDialog').showModal();}
 $('viewCart').onclick=showCart;$('sheetCart').onclick=showCart;$('closeCart').onclick=()=>$('cartDialog').close();
 $('cartDialog').addEventListener('close',renderCategory);
-$('submitOrder').onclick=async()=>{if(busy||!cart.size)return;const resolved=[...cart.values()].map(x=>{const category=x.id.split('::')[0];const match=liveMenu.find(c=>c.name===category)?.items.find(i=>i.name.trim().toLowerCase()===x.name.trim().toLowerCase());return {menu_item_id:match?.id,quantity:x.qty};});if(menuState!=='ready'||resolved.some(x=>!x.menu_item_id)){$('orderStatus').textContent='Ordering unavailable or item not matched. Connect to the backend and retry.';return;}const table_number=$('tableNo').value.trim();if(!table_number){$('orderStatus').textContent='Enter your table number.';return;}busy=true;update();$('orderStatus').textContent='Submitting order…';try{const r=await fetch(API+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({table_number,items:resolved})});const d=await r.json();if(!r.ok||!d.success)throw Error(d.message||'Order failed');cart.clear();$('orderStatus').textContent='Order #'+d.order.order_number+' placed. Total '+money(d.order.total_amount)+'. Payment pending.';}catch(e){$('orderStatus').textContent=e.message+' — check with staff before retrying if unsure whether the order was saved.';}finally{busy=false;update();}};
+$('submitOrder').onclick=async()=>{if(busy||!cart.size)return;const table_number=$('tableNo').value.trim();if(!table_number){$('orderStatus').textContent='Enter your table number.';return;}busy=true;update();$('orderStatus').textContent='Submitting order…';try{const r=await fetch(API+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({table_number,items:[...cart.values()].map(x=>({menu_item_id:x.id,quantity:x.qty}))})});const d=await r.json();if(!r.ok||!d.success)throw Error(d.message||'Order failed');cart.clear();$('orderStatus').textContent='Order #'+d.order.order_number+' placed. Total '+money(d.order.total_amount)+'. Payment pending.';}catch(e){$('orderStatus').textContent=e.message+' — check with staff before retrying if unsure whether the order was saved.';}finally{busy=false;update();}};
 async function loadMenu(){menuState='loading';renderCategory();try{const r=await fetch(API+'/api/menu');const d=await r.json();if(!r.ok||!d.success||!Array.isArray(d.menu))throw Error('Menu unavailable');liveMenu=d.menu;menuState='ready';$('connectionStatus').textContent='Ordering online';}catch(e){menuState='error';$('connectionStatus').textContent='Ordering offline. Start backend on port 5000 and check CORS.';console.error(e);}renderCategory();}
 $('retryMenu').onclick=loadMenu;update();loadMenu();
 </script></body></html>
