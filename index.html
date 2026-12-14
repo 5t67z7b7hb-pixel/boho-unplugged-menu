@@ -97,6 +97,26 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeS()});
 <div class="connection"><span id="connectionStatus" role="status">Connecting to ordering API…</span> <button id="retryMenu" type="button">Retry</button></div><div id="oldOrderNotice" class="old-order-notice" hidden><p id="oldOrderText"></p><div class="old-order-actions"><button id="resumeOldOrder" type="button">Resume previous payment</button><a id="trackOldOrder" href="./track.html" hidden>Track previous order</a><button id="dismissOldOrder" type="button" class="old-dismiss">Dismiss</button></div></div><div class="orderbar"><button class="orderbtn" id="viewCart">Cart · 0 items · ₹0</button></div><dialog id="cartDialog"><h2>Your order</h2><button id="closeCart" type="button">← Back to menu</button><button id="clearCart" type="button">Clear cart</button><p id="resumeHint" hidden>Finish your existing payment before starting another order.</p><div id="cartLines"></div><p id="emptyCart" hidden>Your cart is empty. Go back to the menu to add something delicious.</p><p><strong id="cartTotal"></strong></p><label for="tableNo">Table number</label><input id="tableNo" maxlength="30" placeholder="Enter table number" required><p id="orderStatus" role="status"></p><button class="orderbtn" id="submitOrder">Confirm order &amp; pay</button><div id="paymentPanel" hidden><p id="paymentBill"></p><div id="cashfreeOption" class="cashfree-option" hidden><strong>Secure online payment</strong><p>Pay using UPI or other supported methods in hosted checkout.</p><label for="gatewayPhone">Mobile number for payment receipt</label><input id="gatewayPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" maxlength="10"><button id="cashfreePay" class="orderbtn" type="button">Pay securely online</button><button id="cashfreeCheck" class="gateway-check" type="button">Check gateway payment status</button><p id="gatewayMessage" role="status"></p></div><a id="upiLink" class="orderbtn">Open UPI app</a><p id="upiDetails"></p><label>12-digit UPI transaction reference<input id="paymentRef" inputmode="numeric" maxlength="12"></label><button id="sendRef" class="orderbtn">Submit reference</button><p id="paymentMessage" role="status"></p><button id="discardPayment" type="button" class="discard-payment-btn">Discard Payment &amp; Cancel Order</button><button id="continueOrdering" type="button" class="orderbtn" hidden>Continue Ordering</button></div></dialog><script>
 const API = 'https://boho-unplugged-backendd.5t67z7b7hb.workers.dev';
 
+let device=localStorage.getItem('boho-device');if(!device){device=crypto.randomUUID();localStorage.setItem('boho-device',device);}
+let token=null,checkout=null,pending=null;
+const navigationType=performance.getEntriesByType('navigation')[0]?.type||'navigate';
+const freshQrVisit=navigationType==='navigate';
+let earlierCheckout=null;
+try{
+ const saved=JSON.parse(localStorage.getItem('boho-payment')||'null');
+ if(saved?.token){
+  if(freshQrVisit){
+   earlierCheckout=saved;
+   localStorage.setItem('boho-previous-payment',JSON.stringify(saved));
+   if(saved.checkout)localStorage.setItem('boho-last-order-token',saved.token);
+   localStorage.removeItem('boho-payment');
+  }else{token=saved.token;checkout=saved.checkout||null;pending=saved.pending||null;}
+ }
+}catch(e){console.warn('Could not restore previous checkout',e)}
+if(!earlierCheckout){try{earlierCheckout=JSON.parse(localStorage.getItem('boho-previous-payment')||'null')}catch{}}
+
+const cart = new Map(); let liveMenu = [], busy = false, activeCategory = null, menuState = "loading";
+const $ = id => document.getElementById(id);
 let cashfreeEnabled=false,gatewayInProgress=false,cashfreeMode='sandbox';
 async function initGateway(){
  try{const response=await fetch(API+'/api/gateway/cashfree/config',{cache:'no-store'});if(!response.ok)return;const c=await response.json();cashfreeEnabled=c.enabled===true;cashfreeMode=c.mode==='production'?'production':'sandbox';$('cashfreeOption').hidden=!cashfreeEnabled||!checkout;}catch(e){console.warn('Optional gateway unavailable')}
@@ -135,26 +155,7 @@ $('cashfreePay').onclick=async()=>{
  finally{gatewayInProgress=false;$('cashfreePay').disabled=false}
 };
 
-let device=localStorage.getItem('boho-device');if(!device){device=crypto.randomUUID();localStorage.setItem('boho-device',device);}
-let token=null,checkout=null,pending=null;
-const navigationType=performance.getEntriesByType('navigation')[0]?.type||'navigate';
-const freshQrVisit=navigationType==='navigate';
-let earlierCheckout=null;
-try{
- const saved=JSON.parse(localStorage.getItem('boho-payment')||'null');
- if(saved?.token){
-  if(freshQrVisit){
-   earlierCheckout=saved;
-   localStorage.setItem('boho-previous-payment',JSON.stringify(saved));
-   if(saved.checkout)localStorage.setItem('boho-last-order-token',saved.token);
-   localStorage.removeItem('boho-payment');
-  }else{token=saved.token;checkout=saved.checkout||null;pending=saved.pending||null;}
- }
-}catch(e){console.warn('Could not restore previous checkout',e)}
-if(!earlierCheckout){try{earlierCheckout=JSON.parse(localStorage.getItem('boho-previous-payment')||'null')}catch{}}
 
-const cart = new Map(); let liveMenu = [], busy = false, activeCategory = null, menuState = "loading";
-const $ = id => document.getElementById(id);
 function showPreviousOrder(){
  const old=earlierCheckout;if(!old?.token){$('oldOrderNotice').hidden=true;return}
  $('oldOrderNotice').hidden=false;
