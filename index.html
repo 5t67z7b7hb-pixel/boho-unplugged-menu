@@ -116,7 +116,7 @@ $('discardPayment').onclick=async()=>{
  if(!checkout){pending=null;checkout=null;token=null;localStorage.removeItem('boho-payment');cart.clear();$('paymentPanel').hidden=true;returnToMenu();return}
  busy=true;$('discardPayment').disabled=true;$('paymentMessage').textContent='Checking order cancellation with the restaurant…';
  try{
-  const r=await fetch(API+'/api/discard-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:current})});
+  const r=await fetch(API+'/api/v2/discard-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:current})});
   const d=await r.json();
   if(!r.ok||!d.success||!d.cancelled)throw Error(d.error||d.message||'Order not cancelled');
   localStorage.setItem('boho-last-cancelled-order-token',current);
