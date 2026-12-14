@@ -113,7 +113,7 @@ $('discardPayment').onclick=async()=>{
  const current=token;
  if(!current){$('paymentMessage').textContent='No active payment to discard.';return}
  if(!window.confirm('Discard payment and CANCEL this unpaid order? This cannot be undone. Only orders that the kitchen has not started can be cancelled.'))return;
- if(!checkout){pending=null;checkout=null;token=null;localStorage.removeItem('boho-payment');cart.clear();$('paymentPanel').hidden=true;returnToMenu();return}
+ if(!checkout){$('paymentMessage').textContent='Order status is uncertain. Ask staff to verify or cancel it before placing another order.';return}
  busy=true;$('discardPayment').disabled=true;$('paymentMessage').textContent='Checking order cancellation with the restaurant…';
  try{
   const r=await fetch(API+'/api/v2/discard-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:current})});
