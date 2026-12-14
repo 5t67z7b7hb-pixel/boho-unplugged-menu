@@ -115,6 +115,7 @@ main{padding:19px 22px 30px 263px}
 #reviewSummary h2{font-size:2.2rem}
 #pane-orders .tile,#pane-kitchen .tile{border-top:2px solid #168cf7}
 .mobile-bottom{display:none}
+body:has(#app[hidden]) .mobile-bottom,body:has(#app[hidden]) #mobileMore{display:none!important}
 @media(min-width:1600px){.figma-grid{grid-template-areas:"recent recent recent kitchen kitchen kitchen" "payments payments stock stock staff staff" "hourly hourly hourly hourly feedback feedback" "popular popular popular popular popular popular"}}
 @media(max-width:1200px){.figma-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"recent kitchen" "payments stock" "staff feedback" "hourly hourly" "popular popular"}}
 @media(max-width:900px){.figma-grid{grid-template-columns:1fr;grid-template-areas:"recent" "kitchen" "payments" "stock" "staff" "hourly" "feedback" "popular"}}
@@ -191,7 +192,7 @@ if(names[location.hash.slice(1)])selectTab(location.hash.slice(1));
 document.querySelectorAll('[data-goto]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const key=a.dataset.goto;location.hash=key;selectTab(key)}));
 async function updateOrder(id,status){await api('/api/admin/orders/'+id,{method:'PATCH',body:JSON.stringify({status})});await load()}
 function showOverview(orders,summary,inventory,requests,feedback){
- const paid=orders.filter(o=>o.payment_status==='paid'),activeOrders=orders.filter(o=>!['completed','cancelled'].includes(o.order_status)),waiting=orders.filter(o=>o.payment_status==='pending');
+ const activeOrders=orders.filter(o=>!['completed','cancelled'].includes(o.order_status)),waiting=orders.filter(o=>o.payment_status==='pending');
  const today=summary||{};const times=orders.map(o=>Number(o.preparation_minutes)).filter(v=>Number.isFinite(v)&&v>0);const avg=times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length)+' min':'Not set';const stats=[["Today's Verified Sales",money(today.verified_revenue||0),'◈','#27d7ed'],['Active Orders',activeOrders.length,'▣','#168cf7'],['Pending Payments',waiting.length,'▤','#ff7b94'],['Average Prep Estimate',avg,'◷','#24dda8']];
  $('kpis').replaceChildren();for(const [title,value,ico,color] of stats){const card=txt('article','');card.className='kpi';card.style.setProperty('--color',color);card.append(txt('span',ico));card.firstChild.className='kpi-icon';const a=txt('span',title);a.className='kpi-label';card.append(a);const b=txt('strong',value);b.className='kpi-value';card.append(b,txt('small','LIVE DATABASE'));$('kpis').append(card)}
  function makeTable(target,cols,rows){const container=$(target);container.replaceChildren();if(!rows.length){const e=txt('p','No records yet');e.className='empty-state';container.append(e);return}const table=txt('table','');table.className='data-table';const head=txt('thead',''),hr=txt('tr','');for(const col of cols)hr.append(txt('th',col));head.append(hr);table.append(head);const body=txt('tbody','');for(const cells of rows){const tr=txt('tr','');for(let j=0;j<cells.length;j++){const td=txt('td','');if(j===cells.length-1){const badge=txt('span',cells[j]);badge.className='status '+String(cells[j]).toLowerCase();td.append(badge)}else td.textContent=String(cells[j]);tr.append(td)}body.append(tr)}table.append(body);container.append(table)}
