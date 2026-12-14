@@ -49,6 +49,95 @@ nav#tabs button:hover{background:#0e2d57}nav#tabs button[aria-selected=true]{col
 @media(max-width:780px){header{padding:16px 14px 12px 14px}main{padding:12px}.sidebar{position:static;width:auto;height:auto;overflow:visible;border:1px solid #22558b;border-radius:14px;padding:9px;margin:8px 0 18px}.brandmark{padding:8px 9px 10px;margin-bottom:7px}.sidebar-title{display:none}nav#tabs{display:flex;flex-direction:row;overflow-x:auto;gap:6px;scrollbar-width:thin;padding:4px}nav#tabs button{white-space:nowrap;flex-shrink:0;padding:10px 12px}nav#tabs button .tabicon{font-size:16px}.welcome-bar{align-items:center}.tiles{grid-template-columns:1fr}body:has(#login:not([hidden])) header,body:has(#login:not([hidden])) main{padding-left:14px}}
 @media(max-width:520px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{padding:12px;min-height:105px}.kpi-value{font-size:1.35rem}.overview-metrics{grid-template-columns:1fr 1fr}.toolbar{justify-content:flex-start}.welcome-bar{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+
+/* Figma RB4wpTcX8nphGGKsQuGO5x – BOHO dashboard tokens and responsive grid */
+:root{--bg:#050d20;--surface:#0c2142;--surface2:#0b1b37;--line:#1a528c;--bright:#168cf7;--aqua:#27d7ed;--txt:#f4f9ff;--muted:#97b6d6;--good:#24dda8;--bad:#ff7b94}
+body{background:#050d20;color:var(--txt)}
+.sidebar{width:242px;padding:20px 12px;background:#061431;border-color:#1a528c;box-shadow:none}
+.brandmark{padding:13px 10px 25px;border-bottom:1px solid #1a528c}
+.brand-icon{background:#168cf7;box-shadow:none}
+.brandmark strong{letter-spacing:.04em}
+.brandmark small{color:#27d7ed;letter-spacing:.06em}
+nav#tabs{gap:9px}
+nav#tabs button{padding:13px 14px;color:#97b6d6;border-radius:11px}
+nav#tabs button[aria-selected=true]{background:#0c5ec4;border-color:#2db8ff;box-shadow:none}
+.sidebar-title{color:#97b6d6}
+header{padding-left:273px;background:#050d20;border-color:#1a528c;min-height:126px}
+header h1{font-size:1.9rem}
+main{padding:19px 22px 30px 263px}
+.toolbar{justify-content:flex-end;padding:0 0 13px}
+.toolbar-label{margin-right:auto;color:#97b6d6;font-size:.85rem}
+.panel,.tile{background:#0c2142;border-color:#1a528c;box-shadow:none;border-radius:17px}
+.panel{padding:20px}
+.pane h2{color:#f4f9ff}
+.kpi{background:#0c2142;box-shadow:none;border:1px solid #1a528c;min-height:118px;border-radius:16px}
+.kpi:after{display:none}
+.kpi:before{content:"";position:absolute;left:16px;top:15px;width:5px;height:26px;border-radius:2px;background:var(--color, #27d7ed)}
+.kpi-label{font-size:13px;padding-left:17px;color:#97b6d6}
+.kpi-icon{font-size:21px}
+.kpi-value{margin-top:17px;font-size:clamp(1.4rem,2.2vw,1.85rem)}
+.kpi small{display:block;margin-top:7px;font-size:10px;color:var(--color,#27d7ed);letter-spacing:.06em}
+.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
+.welcome-bar h2{font-size:1.8rem;margin:5px 0}
+.welcome-bar p{color:#97b6d6}
+.eyebrow{color:#97b6d6;font-size:.74rem;letter-spacing:.12em;font-weight:700}
+.live-tag{color:#24dda8;background:#0a443f;border-color:#0a443f;padding:8px 17px}
+.figma-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:
+"recent recent recent kitchen kitchen kitchen"
+"payments payments stock stock staff staff"
+"hourly hourly hourly hourly feedback feedback"
+"popular popular popular popular popular popular";gap:14px}
+.figma-grid>.panel{margin:0;min-width:0}
+.overview-recent{grid-area:recent;min-height:328px}
+.overview-kitchen{grid-area:kitchen;min-height:328px}
+.overview-payments{grid-area:payments;min-height:248px}
+.overview-stock{grid-area:stock;min-height:248px}
+.overview-staff{grid-area:staff;min-height:248px}
+.overview-hourly{grid-area:hourly;min-height:180px}
+.overview-feedback{grid-area:feedback;min-height:180px}
+.overview-top{grid-area:popular}
+.panel-heading{margin-bottom:20px}
+.panel-heading h2{margin-bottom:0;font-size:17px}
+.panel-heading .sectionlink{font-weight:650;color:#27d7ed;font-size:11px}
+.overview-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.mini{background:#0b1b37;border:1px solid #1a528c;padding:15px 8px;min-height:145px;text-align:center}
+.mini:before{content:"";display:block;height:4px;background:#168cf7;border-radius:4px;margin-bottom:20px}
+.mini:nth-child(2):before{background:#24dda8}
+.mini:nth-child(3):before{background:#27d7ed}
+.mini strong{font-size:2rem;margin-top:15px}
+.panel .data-table{font-size:12px}
+.panel .data-table th{color:#97b6d6;font-size:11px}
+.panel .data-table td,.panel .data-table th{border-bottom:1px solid #1a528c;padding:14px 6px}
+.panel .status{border-radius:30px}
+#stockAlerts .dangertext{font-size:13px;border-bottom:1px solid #1a528c;padding:9px 0;margin:0}
+#staffSummary p{font-size:13px;border-bottom:1px solid #1a528c;padding:8px 0;margin:0}
+.hourly-bars{height:120px}
+#reviewSummary h2{font-size:2.2rem}
+#pane-orders .tile,#pane-kitchen .tile{border-top:2px solid #168cf7}
+.mobile-bottom{display:none}
+@media(min-width:1600px){.figma-grid{grid-template-areas:"recent recent recent kitchen kitchen kitchen" "payments payments stock stock staff staff" "hourly hourly hourly hourly feedback feedback" "popular popular popular popular popular popular"}}
+@media(max-width:1200px){.figma-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"recent kitchen" "payments stock" "staff feedback" "hourly hourly" "popular popular"}}
+@media(max-width:900px){.figma-grid{grid-template-columns:1fr;grid-template-areas:"recent" "kitchen" "payments" "stock" "staff" "hourly" "feedback" "popular"}}
+@media(max-width:780px){
+header{padding:16px 20px;min-height:84px}
+main{padding:14px 20px 112px}
+.sidebar{display:none}
+.toolbar-label{display:none}
+.welcome-bar h2{font-size:22px}
+.welcome-bar{align-items:flex-start}
+.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{min-height:111px}
+.kpi-label{padding-left:16px;font-size:11px}
+.kpi-value{font-size:23px}
+.figma-grid{grid-template-columns:1fr;grid-template-areas:"recent" "payments" "kitchen" "staff" "stock" "hourly" "feedback" "popular"}
+.mobile-bottom{display:flex;position:fixed;left:0;bottom:0;right:0;z-index:9;background:#071936;border-top:1px solid #1a528c;min-height:76px;justify-content:space-around;align-items:stretch;padding:6px 4px max(6px,env(safe-area-inset-bottom))}
+.mobile-bottom button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#97b6d6;background:transparent;border:0;box-shadow:none;font-size:11px;padding:5px 3px;min-height:57px}
+.mobile-bottom button span:first-child{font-size:23px;line-height:1}
+.mobile-bottom button[aria-selected=true]{color:#27d7ed}
+.mobile-more{position:fixed;bottom:82px;left:8px;right:8px;z-index:10;background:#0b1b37;border:1px solid #1a528c;border-radius:15px;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mobile-more button{background:#0c2142;border:1px solid #1a528c;text-align:left}
+}
+@media(max-width:420px){main{padding:13px 12px 110px}.figma-grid{gap:14px}.overview-recent{min-height:300px}.kpi{padding:14px 12px}.kpi-icon{font-size:15px}.kpi-value{font-size:22px}.panel{padding:15px}.panel .data-table{font-size:11px}.panel .data-table td,.panel .data-table th{padding:10px 4px}.overview-metrics{gap:8px}.mini{padding:12px 5px}.mini strong{font-size:1.4rem}}
 </style></head>
 <body><header><h1>BOHO Unplugged</h1><p>Restaurant Management Dashboard · Real-time restaurant operations</p></header>
 <main>
