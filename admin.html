@@ -49,29 +49,133 @@ nav#tabs button:hover{background:#0e2d57}nav#tabs button[aria-selected=true]{col
 @media(max-width:780px){header{padding:16px 14px 12px 14px}main{padding:12px}.sidebar{position:static;width:auto;height:auto;overflow:visible;border:1px solid #22558b;border-radius:14px;padding:9px;margin:8px 0 18px}.brandmark{padding:8px 9px 10px;margin-bottom:7px}.sidebar-title{display:none}nav#tabs{display:flex;flex-direction:row;overflow-x:auto;gap:6px;scrollbar-width:thin;padding:4px}nav#tabs button{white-space:nowrap;flex-shrink:0;padding:10px 12px}nav#tabs button .tabicon{font-size:16px}.welcome-bar{align-items:center}.tiles{grid-template-columns:1fr}body:has(#login:not([hidden])) header,body:has(#login:not([hidden])) main{padding-left:14px}}
 @media(max-width:520px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{padding:12px;min-height:105px}.kpi-value{font-size:1.35rem}.overview-metrics{grid-template-columns:1fr 1fr}.toolbar{justify-content:flex-start}.welcome-bar{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+
+/* Figma RB4wpTcX8nphGGKsQuGO5x – BOHO dashboard tokens and responsive grid */
+:root{--bg:#050d20;--surface:#0c2142;--surface2:#0b1b37;--line:#1a528c;--bright:#168cf7;--aqua:#27d7ed;--txt:#f4f9ff;--muted:#97b6d6;--good:#24dda8;--bad:#ff7b94}
+body{background:#050d20;color:var(--txt)}
+.sidebar{width:242px;padding:20px 12px;background:#061431;border-color:#1a528c;box-shadow:none}
+.brandmark{padding:13px 10px 25px;border-bottom:1px solid #1a528c}
+.brand-icon{background:#168cf7;box-shadow:none}
+.brandmark strong{letter-spacing:.04em}
+.brandmark small{color:#27d7ed;letter-spacing:.06em}
+nav#tabs{gap:9px}
+nav#tabs button{padding:13px 14px;color:#97b6d6;border-radius:11px}
+nav#tabs button[aria-selected=true]{background:#0c5ec4;border-color:#2db8ff;box-shadow:none}
+.sidebar-title{color:#97b6d6}
+header{padding-left:273px;background:#050d20;border-color:#1a528c;min-height:126px}
+header h1{font-size:1.9rem}
+main{padding:19px 22px 30px 263px}
+.toolbar{justify-content:flex-end;padding:0 0 13px}
+.toolbar-label{margin-right:auto;color:#97b6d6;font-size:.85rem}
+.panel,.tile{background:#0c2142;border-color:#1a528c;box-shadow:none;border-radius:17px}
+.panel{padding:20px}
+.pane h2{color:#f4f9ff}
+.kpi{background:#0c2142;box-shadow:none;border:1px solid #1a528c;min-height:118px;border-radius:16px}
+.kpi:after{display:none}
+.kpi:before{content:"";position:absolute;left:16px;top:15px;width:5px;height:26px;border-radius:2px;background:var(--color, #27d7ed)}
+.kpi-label{font-size:13px;padding-left:17px;color:#97b6d6}
+.kpi-icon{font-size:21px}
+.kpi-value{margin-top:17px;font-size:clamp(1.4rem,2.2vw,1.85rem)}
+.kpi small{display:block;margin-top:7px;font-size:10px;color:var(--color,#27d7ed);letter-spacing:.06em}
+.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
+.welcome-bar h2{font-size:1.8rem;margin:5px 0}
+.welcome-bar p{color:#97b6d6}
+.eyebrow{color:#97b6d6;font-size:.74rem;letter-spacing:.12em;font-weight:700}
+.live-tag{color:#24dda8;background:#0a443f;border-color:#0a443f;padding:8px 17px}
+.figma-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:
+"recent recent recent kitchen kitchen kitchen"
+"payments payments stock stock staff staff"
+"hourly hourly hourly hourly feedback feedback"
+"popular popular popular popular popular popular";gap:14px}
+.figma-grid>.panel{margin:0;min-width:0}
+.overview-recent{grid-area:recent;min-height:328px}
+.overview-kitchen{grid-area:kitchen;min-height:328px}
+.overview-payments{grid-area:payments;min-height:248px}
+.overview-stock{grid-area:stock;min-height:248px}
+.overview-staff{grid-area:staff;min-height:248px}
+.overview-hourly{grid-area:hourly;min-height:180px}
+.overview-feedback{grid-area:feedback;min-height:180px}
+.overview-top{grid-area:popular}
+.panel-heading{margin-bottom:20px}
+.panel-heading h2{margin-bottom:0;font-size:17px}
+.panel-heading .sectionlink{font-weight:650;color:#27d7ed;font-size:11px}
+.overview-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.mini{background:#0b1b37;border:1px solid #1a528c;padding:15px 8px;min-height:145px;text-align:center}
+.mini:before{content:"";display:block;height:4px;background:#168cf7;border-radius:4px;margin-bottom:20px}
+.mini:nth-child(2):before{background:#24dda8}
+.mini:nth-child(3):before{background:#27d7ed}
+.mini strong{font-size:2rem;margin-top:15px}
+.panel .data-table{font-size:12px}
+.panel .data-table th{color:#97b6d6;font-size:11px}
+.panel .data-table td,.panel .data-table th{border-bottom:1px solid #1a528c;padding:14px 6px}
+.panel .status{border-radius:30px}
+#stockAlerts .dangertext{font-size:13px;border-bottom:1px solid #1a528c;padding:9px 0;margin:0}
+#staffSummary p{font-size:13px;border-bottom:1px solid #1a528c;padding:8px 0;margin:0}
+.hourly-bars{height:120px}
+#reviewSummary h2{font-size:2.2rem}
+#pane-orders .tile,#pane-kitchen .tile{border-top:2px solid #168cf7}
+.mobile-bottom{display:none}
+body:has(#app[hidden]) .mobile-bottom,body:has(#app[hidden]) #mobileMore{display:none!important}
+@media(min-width:1600px){.figma-grid{grid-template-areas:"recent recent recent kitchen kitchen kitchen" "payments payments stock stock staff staff" "hourly hourly hourly hourly feedback feedback" "popular popular popular popular popular popular"}}
+@media(max-width:1200px){.figma-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"recent kitchen" "payments stock" "staff feedback" "hourly hourly" "popular popular"}}
+@media(max-width:900px){.figma-grid{grid-template-columns:1fr;grid-template-areas:"recent" "kitchen" "payments" "stock" "staff" "hourly" "feedback" "popular"}}
+@media(max-width:780px){
+header{padding:16px 20px;min-height:84px}
+main{padding:14px 20px 112px}
+.sidebar{display:none}
+.toolbar-label{display:none}
+.welcome-bar h2{font-size:22px}
+.welcome-bar{align-items:flex-start}
+.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{min-height:111px}
+.kpi-label{padding-left:16px;font-size:11px}
+.kpi-value{font-size:23px}
+.figma-grid{grid-template-columns:1fr;grid-template-areas:"recent" "payments" "kitchen" "staff" "stock" "hourly" "feedback" "popular"}
+.mobile-bottom{display:flex;position:fixed;left:0;bottom:0;right:0;z-index:9;background:#071936;border-top:1px solid #1a528c;min-height:76px;justify-content:space-around;align-items:stretch;padding:6px 4px max(6px,env(safe-area-inset-bottom))}
+.mobile-bottom button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#97b6d6;background:transparent;border:0;box-shadow:none;font-size:11px;padding:5px 3px;min-height:57px}
+.mobile-bottom button span:first-child{font-size:23px;line-height:1}
+.mobile-bottom button[aria-selected=true]{color:#27d7ed}
+.mobile-more{position:fixed;bottom:82px;left:8px;right:8px;z-index:10;background:#0b1b37;border:1px solid #1a528c;border-radius:15px;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mobile-more button{background:#0c2142;border:1px solid #1a528c;text-align:left}
+}
+@media(max-width:420px){main{padding:13px 12px 110px}.figma-grid{gap:14px}.overview-recent{min-height:300px}.kpi{padding:14px 12px}.kpi-icon{font-size:15px}.kpi-value{font-size:22px}.panel{padding:15px}.panel .data-table{font-size:11px}.panel .data-table td,.panel .data-table th{padding:10px 4px}.overview-metrics{gap:8px}.mini{padding:12px 5px}.mini strong{font-size:1.4rem}}
 </style></head>
 <body><header><h1>BOHO Unplugged</h1><p>Restaurant Management Dashboard · Real-time restaurant operations</p></header>
 <main>
 <form id="login" class="panel"><h2>Owner / staff sign in</h2><div class="actions"><input id="password" type="password" autocomplete="current-password" placeholder="Dashboard password" required><button>Sign in</button></div><p class="muted">Use the existing dashboard password. Keep it private.</p></form>
 <p id="message" role="status"></p>
-<section id="app" hidden><div class="workspace"><aside class="sidebar"><div class="brandmark"><div class="brand-icon" aria-hidden="true">✦</div><div><strong>BOHO</strong><small>Unplugged · Control</small></div></div><div class="sidebar-title">RESTAURANT</div><nav id="tabs" aria-label="Dashboard sections"></nav></aside><div class="content"><div class="actions toolbar"><button id="sound" class="secondary">Enable alerts</button><button id="refresh" class="secondary">Refresh</button><button id="logout" class="secondary">Sign out</button><span class="muted" id="updated"></span></div>
-<section id="pane-overview" class="pane"><div class="welcome-bar"><div><h2>Restaurant Overview</h2><p>Live operations, payments and kitchen activity at a glance.</p></div><span class="live-tag">● Live data</span></div><div id="kpis" class="kpi-grid"></div><div class="overview-grid"><article class="panel"><div class="panel-heading"><h2>Recent Orders</h2><a class="sectionlink" href="#orders" data-goto="orders">View all</a></div><div id="recentOrders" class="table-scroll"></div></article><article class="panel"><div class="panel-heading"><h2>Kitchen Status</h2><a class="sectionlink" href="#orders" data-goto="orders">Manage</a></div><div id="kitchenSummary" class="overview-metrics"></div></article><article class="panel"><div class="panel-heading"><h2>Payment Confirmations</h2><a class="sectionlink" href="#sales" data-goto="sales">View payments</a></div><div id="recentPayments" class="table-scroll"></div></article><article class="panel"><div class="panel-heading"><h2>Menu Performance</h2><span class="muted">Last 200 orders</span></div><div id="topItems"></div></article><article class="panel"><div class="panel-heading"><h2>Low-stock Alerts</h2><a class="sectionlink" href="#stock" data-goto="stock">Inventory</a></div><div id="stockAlerts"></div></article><article class="panel"><div class="panel-heading"><h2>Waiter Requests</h2><a class="sectionlink" href="#staff" data-goto="staff">Open requests</a></div><div id="staffSummary"></div></article><article class="panel"><div class="panel-heading"><h2>Orders by Hour</h2><span class="muted">Recent orders today</span></div><div id="hourlyChart" class="hourly-bars"></div></article><article class="panel"><div class="panel-heading"><h2>Customer Feedback</h2><a class="sectionlink" href="#feedback" data-goto="feedback">View reviews</a></div><div id="reviewSummary"></div></article></div></section>
+<section id="app" hidden><div class="workspace"><aside class="sidebar"><div class="brandmark"><div class="brand-icon" aria-hidden="true">✦</div><div><strong>BOHO</strong><small>UNPLUGGED</small></div></div><div class="sidebar-title">WORKSPACE</div><nav id="tabs" aria-label="Dashboard sections"></nav></aside><div class="content"><div class="actions toolbar"><span class="toolbar-label">Owner control center</span><button id="sound" class="secondary">Enable alerts</button><button id="refresh" class="secondary">Refresh</button><button id="logout" class="secondary">Sign out</button><span class="muted" id="updated"></span></div>
+<section id="pane-overview" class="pane">
+<div class="welcome-bar"><div><span class="eyebrow">RESTAURANT DASHBOARD</span><h2>Welcome to BOHO Unplugged</h2><p>Your restaurant operations, all in one place.</p></div><span class="live-tag">● Live operations</span></div>
+<div id="kpis" class="kpi-grid"></div>
+<div class="figma-grid">
+<article class="panel overview-recent"><div class="panel-heading"><h2>Recent Orders</h2><a class="sectionlink" href="#orders" data-goto="orders">View all orders →</a></div><div id="recentOrders" class="table-scroll"></div></article>
+<article class="panel overview-kitchen"><div class="panel-heading"><h2>Kitchen Status</h2><a class="sectionlink" href="#kitchen" data-goto="kitchen">Manage →</a></div><p class="muted">Food preparation workflow</p><div id="kitchenSummary" class="overview-metrics"></div></article>
+<article class="panel overview-payments"><div class="panel-heading"><h2>Payment Confirmations</h2><a class="sectionlink" href="#sales" data-goto="sales">View payments →</a></div><div id="recentPayments" class="table-scroll"></div></article>
+<article class="panel overview-stock"><div class="panel-heading"><h2>Inventory Alerts</h2><a class="sectionlink" href="#stock" data-goto="stock">Inventory →</a></div><div id="stockAlerts"></div></article>
+<article class="panel overview-staff"><div class="panel-heading"><h2>Waiter Requests</h2><a class="sectionlink" href="#staff" data-goto="staff">Open requests →</a></div><div id="staffSummary"></div></article>
+<article class="panel overview-hourly"><div class="panel-heading"><h2>Hourly Order Activity</h2><span class="muted">Today · IST</span></div><div id="hourlyChart" class="hourly-bars"></div></article>
+<article class="panel overview-feedback"><div class="panel-heading"><h2>Customer Feedback</h2><a class="sectionlink" href="#feedback" data-goto="feedback">All feedback →</a></div><div id="reviewSummary"></div></article>
+<article class="panel overview-top"><div class="panel-heading"><h2>Popular Menu Items</h2><span class="muted">Recent orders</span></div><div id="topItems"></div></article>
+</div></section>
 <section id="pane-orders" class="pane" hidden><h2>Orders & kitchen</h2><div id="orders" class="tiles"></div></section>
+<section id="pane-kitchen" class="pane" hidden><h2>Kitchen preparation</h2><p class="muted">Accept, prepare, mark ready, and set estimated preparation time for active orders.</p><div id="kitchenOrders" class="tiles"></div></section>
+<section id="pane-tables" class="pane" hidden><h2>Tables with active orders</h2><p class="muted">Shows tables from active orders. A full seating or occupancy system is not configured.</p><div id="tablesSummary" class="tiles"></div></section>
 <section id="pane-staff" class="pane" hidden><h2>Waiter calls & staff requests</h2><div id="staff" class="tiles"></div></section>
 <section id="pane-menu" class="pane" hidden><h2>Menu & availability</h2><div id="menu" class="tiles"></div></section>
 <section id="pane-stock" class="pane" hidden><h2>Inventory</h2><form id="addStock" class="panel actions"><input id="stockName" maxlength="100" required placeholder="Ingredient name"><input id="stockUnit" maxlength="20" required placeholder="Unit (pcs/kg/litre)"><input id="stockQty" type="number" step=".001" min="0" required placeholder="Quantity"><button>Add stock</button></form><p class="muted">Stock quantities are manually maintained. Automatic ingredient deduction is not enabled.</p><div id="stock" class="tiles"></div></section>
 <section id="pane-sales" class="pane" hidden><h2>Sales & payments</h2><div id="stats" class="tiles"></div><div class="panel actions"><button id="export">Export sales CSV</button><span class="muted">CSV is for reconciliation or POS import; direct POS integration is not configured.</span></div><h3>Awaiting counter payment verification</h3><div id="counter" class="tiles"></div></section>
 <section id="pane-feedback" class="pane" hidden><h2>Customer feedback</h2><div id="feedback" class="tiles"></div></section>
 <section id="pane-settings" class="pane" hidden><h2>Restaurant settings</h2><form id="reviewForm" class="panel actions"><label for="reviewUrl">Google review link</label><input id="reviewUrl" type="url" placeholder="https://g.page/r/.../review"><button>Save link</button></form><p class="muted">Customer review link is shown on their order tracking page once configured.</p></section>
-</div></div></section><footer class="footer-credit">Designed &amp; developed by <a href="https://datadropx.net" target="_blank" rel="noopener noreferrer">DataDropX</a> · Adapted for BO’HO</footer></main>
+</div></div></section><nav id="mobileNav" class="mobile-bottom" aria-label="Mobile quick navigation"></nav><footer class="footer-credit">Designed &amp; developed by <a href="https://datadropx.net" target="_blank" rel="noopener noreferrer">DataDropX</a> · Adapted for BO’HO</footer></main>
 <script>
 'use strict';
 const API='https://boho-unplugged-backendd.5t67z7b7hb.workers.dev';
 const $=id=>document.getElementById(id),txt=(tag,value)=>{const n=document.createElement(tag);n.textContent=String(value??'');return n};
 const money=n=>'₹'+Number(n||0).toFixed(2);
-let password='',timer=null,active='overview',busy=false,soundCtx=null,lastOrders=null,lastStaff=null,salesRows=[],generation=0;
-const names={overview:'Dashboard',orders:'Orders & Kitchen',staff:'Waiter Calls',menu:'Menu',stock:'Stock',sales:'Sales & Payments',feedback:'Feedback',settings:'Settings'};
-const tabIcons={overview:'⌂',orders:'▤',staff:'♧',menu:'☷',stock:'⬡',sales:'▣',feedback:'☆',settings:'⚙'};
+let password='',timer=null,active='overview',busy=false,queuedTab=false,soundCtx=null,lastOrders=null,lastStaff=null,salesRows=[],generation=0;
+const names={overview:'Overview',orders:'Orders',kitchen:'Kitchen',sales:'Payments',menu:'Menu',stock:'Inventory',tables:'Tables',staff:'Waiter Calls',feedback:'Feedback',settings:'Settings'};
+const tabIcons={overview:'◈',orders:'▤',kitchen:'♧',sales:'▣',menu:'☷',stock:'⬡',tables:'◷',staff:'♧',feedback:'☆',settings:'⚙'};
 function msg(text){$('message').textContent=text||''}
 async function api(path,options={}){const r=await fetch(API+path,{...options,headers:{Authorization:'Bearer '+password,'Content-Type':'application/json'},cache:'no-store'});let d;try{d=await r.json()}catch{throw Error('Server returned an invalid response')}if(!r.ok)throw Error(d.error||d.message||'Request failed');return d}
 function action(text,run,style){const b=txt('button',text);b.type='button';if(style)b.className=style;b.onclick=async()=>{b.disabled=true;try{await run()}catch(e){msg(e.message)}finally{b.disabled=false}};return b}
@@ -79,18 +183,21 @@ function line(parent,value){parent.append(txt('p',value))}
 function tile(){return txt('article','')}
 function cardHeading(card,value){card.append(txt('h3',value))}
 function sounds(){if(!soundCtx||soundCtx.state!=='running')return;const o=soundCtx.createOscillator(),gain=soundCtx.createGain();o.frequency.value=710;gain.gain.value=.13;o.connect(gain);gain.connect(soundCtx.destination);o.start();o.stop(soundCtx.currentTime+.25)}
-function selectTab(name){active=name;for(const [key] of Object.entries(names)){$('pane-'+key).hidden=key!==name;document.getElementById('tab-'+key).setAttribute('aria-selected',key===name?'true':'false')}load().catch(()=>{})}
+function selectTab(name){if(!Object.hasOwn(names,name))name='overview';active=name;for(const key of Object.keys(names)){const pane=$('pane-'+key),tab=$('tab-'+key);if(pane)pane.hidden=key!==name;if(tab)tab.setAttribute('aria-selected',String(key===name))}document.querySelectorAll('#mobileNav button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===name||b.dataset.tab==='more'&&!['overview','orders','kitchen','sales'].includes(name))));const more=$('mobileMore');if(more)more.hidden=true;if(password){if(busy)queuedTab=true;else load().catch(()=>{})}}
 for(const [key,value] of Object.entries(names)){const b=txt('button',value);b.id='tab-'+key;b.type='button';b.className='secondary';b.setAttribute('aria-selected',key==='overview'?'true':'false');const ico=txt('span',tabIcons[key]);ico.className='tabicon';b.prepend(ico);b.onclick=()=>{location.hash=key;selectTab(key)};$('tabs').append(b)}
+const mobileItems=[['overview','⌂','Home'],['orders','▤','Orders'],['kitchen','♧','Kitchen'],['sales','▣','Pay'],['more','☰','More']];
+for(const [key,icon,label] of mobileItems){const b=txt('button','');b.type='button';b.dataset.tab=key;b.setAttribute('aria-label',label);b.append(txt('span',icon),txt('span',label));b.onclick=()=>{if(key==='more'){const more=$('mobileMore');if(more)more.hidden=!more.hidden;return}location.hash=key;selectTab(key)};$('mobileNav').append(b)}
+const more=txt('div','');more.id='mobileMore';more.className='mobile-more';more.hidden=true;for(const key of ['menu','stock','tables','staff','feedback','settings']){const b=txt('button',names[key]);b.type='button';b.onclick=()=>{location.hash=key;selectTab(key)};more.append(b)}document.body.append(more);
 if(names[location.hash.slice(1)])selectTab(location.hash.slice(1));
 document.querySelectorAll('[data-goto]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const key=a.dataset.goto;location.hash=key;selectTab(key)}));
 async function updateOrder(id,status){await api('/api/admin/orders/'+id,{method:'PATCH',body:JSON.stringify({status})});await load()}
 function showOverview(orders,summary,inventory,requests,feedback){
- const paid=orders.filter(o=>o.payment_status==='paid'),activeOrders=orders.filter(o=>!['completed','cancelled'].includes(o.order_status)),waiting=orders.filter(o=>o.payment_status==='pending');
- const today=summary||{};const times=orders.map(o=>Number(o.preparation_minutes)).filter(v=>Number.isFinite(v)&&v>0);const avg=times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length)+' min':'Not set';const stats=[['Today’s Sales',money(today.verified_revenue||0),'◈'],['Active Orders',activeOrders.length,'▣'],['Pending Payments',waiting.length,'▤'],['Average Prep Estimate',avg,'◷']];
- $('kpis').replaceChildren();for(const [title,value,ico] of stats){const card=txt('article','');card.className='kpi';card.append(txt('span',ico));card.firstChild.className='kpi-icon';const a=txt('span',title);a.className='kpi-label';card.append(a);const b=txt('strong',value);b.className='kpi-value';card.append(b);$('kpis').append(card)}
+ const activeOrders=orders.filter(o=>!['completed','cancelled'].includes(o.order_status)),waiting=orders.filter(o=>o.payment_status==='pending');
+ const today=summary||{};const times=orders.map(o=>Number(o.preparation_minutes)).filter(v=>Number.isFinite(v)&&v>0);const avg=times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length)+' min':'Not set';const stats=[["Today's Verified Sales",money(today.verified_revenue||0),'◈','#27d7ed'],['Active Orders',activeOrders.length,'▣','#168cf7'],['Pending Payments',waiting.length,'▤','#ff7b94'],['Average Prep Estimate',avg,'◷','#24dda8']];
+ $('kpis').replaceChildren();for(const [title,value,ico,color] of stats){const card=txt('article','');card.className='kpi';card.style.setProperty('--color',color);card.append(txt('span',ico));card.firstChild.className='kpi-icon';const a=txt('span',title);a.className='kpi-label';card.append(a);const b=txt('strong',value);b.className='kpi-value';card.append(b,txt('small','LIVE DATABASE'));$('kpis').append(card)}
  function makeTable(target,cols,rows){const container=$(target);container.replaceChildren();if(!rows.length){const e=txt('p','No records yet');e.className='empty-state';container.append(e);return}const table=txt('table','');table.className='data-table';const head=txt('thead',''),hr=txt('tr','');for(const col of cols)hr.append(txt('th',col));head.append(hr);table.append(head);const body=txt('tbody','');for(const cells of rows){const tr=txt('tr','');for(let j=0;j<cells.length;j++){const td=txt('td','');if(j===cells.length-1){const badge=txt('span',cells[j]);badge.className='status '+String(cells[j]).toLowerCase();td.append(badge)}else td.textContent=String(cells[j]);tr.append(td)}body.append(tr)}table.append(body);container.append(table)}
- makeTable('recentOrders',['Order','Table','Items','Amount','Status'],orders.slice(0,6).map(o=>['#'+o.order_number,o.table_number,(o.order_items||[]).reduce((n,x)=>n+Number(x.quantity),0),money(o.total_amount),o.order_status]));
- makeTable('recentPayments',['Order','Amount','Method','Status'],orders.slice(0,6).map(o=>['#'+o.order_number,money(o.total_amount),o.payment_method||'UPI',o.payment_status]));
+ makeTable('recentOrders',['TABLE','ITEMS','STATUS','PAYMENT'],orders.slice(0,5).map(o=>['T-'+o.table_number,(o.order_items||[]).map(i=>i.quantity+' × '+i.item_name).join(', ').slice(0,90)||'Order #'+o.order_number,o.order_status,o.payment_status]));
+ makeTable('recentPayments',['ORDER','AMOUNT','STATUS'],orders.slice(0,5).map(o=>['#'+o.order_number,money(o.total_amount),o.payment_status]));
  $('kitchenSummary').replaceChildren();for(const [lab,v] of [['Preparing',activeOrders.filter(o=>['accepted','preparing'].includes(o.order_status)).length],['Ready',activeOrders.filter(o=>o.order_status==='ready').length],['Pending',activeOrders.filter(o=>o.order_status==='pending').length]]){const t=txt('div','');t.className='mini';t.append(txt('span',lab),txt('strong',v));$('kitchenSummary').append(t)}
  const items=new Map();for(const o of orders){if(o.order_status==='cancelled')continue;for(const item of o.order_items||[]){items.set(item.item_name,(items.get(item.item_name)||0)+Number(item.quantity))}}
  const tops=[...items].sort((a,b)=>b[1]-a[1]).slice(0,5);$('topItems').replaceChildren();if(!tops.length)$('topItems').append(txt('p','No order items yet.'));for(const [name,n] of tops){const bar=txt('div','');bar.className='barline';bar.append(txt('span',name));const bg=txt('div','');bg.className='bartrack';const fill=txt('div','');fill.style.width=(n/tops[0][1]*100)+'%';bg.append(fill);bar.append(bg,txt('b',n));$('topItems').append(bar)}
@@ -100,10 +207,11 @@ function showOverview(orders,summary,inventory,requests,feedback){
  const ratings=feedback||[];$('reviewSummary').replaceChildren();if(!ratings.length)$('reviewSummary').append(txt('p','No customer feedback yet.'));else{const avgRating=(ratings.reduce((a,x)=>a+Number(x.rating||0),0)/ratings.length).toFixed(1);const score=txt('h2',avgRating+' ★');score.style.cssText='font-size:2.3rem;color:#81d9ff';$('reviewSummary').append(score,txt('p',ratings.length+' recent guest reviews'));for(const f of ratings.slice(0,3)){$('reviewSummary').append(txt('p','★'.repeat(f.rating)+'  '+(f.comment||'Rating submitted')))}}
 }
 
-function renderOrders(orders){$('orders').replaceChildren();const activeOrders=orders.filter(o=>!['completed','cancelled'].includes(o.order_status));const now=new Set(activeOrders.filter(o=>o.order_status==='pending').map(o=>o.id));if(lastOrders&&[...now].some(x=>!lastOrders.has(x)))sounds();lastOrders=now;
+function renderTables(orders){const target=$('tablesSummary');target.replaceChildren();const map=new Map();for(const o of orders){if(['cancelled','completed'].includes(o.order_status))continue;const key=String(o.table_number||'Not assigned');if(!map.has(key))map.set(key,[]);map.get(key).push(o)}if(!map.size){target.append(txt('p','No active table orders.'));return}for(const [key,list] of [...map.entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true}))){const card=tile();cardHeading(card,'Table '+key);line(card,list.length+' active order(s)');for(const o of list.slice(0,6))line(card,'#'+o.order_number+' · '+o.order_status+' · '+money(o.total_amount));target.append(card)}}
+function renderOrders(orders,targetId='orders'){const target=$(targetId);target.replaceChildren();const activeOrders=orders.filter(o=>!['completed','cancelled'].includes(o.order_status));const now=new Set(activeOrders.filter(o=>o.order_status==='pending').map(o=>o.id));if(lastOrders&&[...now].some(x=>!lastOrders.has(x)))sounds();lastOrders=now;
 for(const o of activeOrders){const card=tile();cardHeading(card,'Table '+o.table_number+' · #'+o.order_number);line(card,'Status: '+o.order_status);line(card,'Payment: '+o.payment_status+' ('+(o.payment_method||'upi')+')');for(const x of o.order_items||[])line(card,x.quantity+' × '+x.item_name);line(card,'Total: '+money(o.total_amount));if(o.estimated_ready_at)line(card,'Ready around '+new Date(o.estimated_ready_at).toLocaleTimeString('en-IN'));const row=txt('div','');row.className='actions';const next={pending:'accepted',accepted:'preparing',preparing:'ready',ready:'completed'}[o.order_status];if(next)row.append(action(({accepted:'Accept',preparing:'Start preparing',ready:'Mark ready',completed:'Mark served'})[next],()=>updateOrder(o.id,next)));
 if(['pending','accepted','preparing'].includes(o.order_status)){const min=txt('input','');min.type='number';min.min=1;min.max=180;min.value=o.preparation_minutes||15;min.setAttribute('aria-label','Preparation minutes');row.append(min,action('Set ETA',async()=>{await api('/api/admin/v2/orders/'+o.id+'/eta',{method:'PATCH',body:JSON.stringify({minutes:Number(min.value)})});await load()}));row.append(action('Cancel',async()=>{if(confirm('Cancel order #'+o.order_number+'?'))await updateOrder(o.id,'cancelled')},'danger'))}
-if(o.payment_status==='pending'&&(o.payment_method||'upi')==='upi'){const pay=txt('div','');pay.className='actions';const claim=o.payment_claims?.claimed_at;if(claim)line(card,'Customer says paid · awaiting staff verification');pay.append(action('Verify payment received',async()=>{if(!confirm('Check your PhonePe/bank transactions and verify the correct amount for order #'+o.order_number+'. Have you received the payment?'))return;await api('/api/admin/v2/orders/'+o.id+'/verify-upi',{method:'PATCH',body:JSON.stringify({receipt_verified:true})});await load()}));card.append(pay)}card.append(row);$('orders').append(card)}if(!activeOrders.length)$('orders').append(txt('p','No active kitchen orders.'))}
+if(o.payment_status==='pending'&&(o.payment_method||'upi')==='upi'){const pay=txt('div','');pay.className='actions';const claim=o.payment_claims?.claimed_at;if(claim)line(card,'Customer says paid · awaiting staff verification');pay.append(action('Verify payment received',async()=>{if(!confirm('Check your PhonePe/bank transactions and verify the correct amount for order #'+o.order_number+'. Have you received the payment?'))return;await api('/api/admin/v2/orders/'+o.id+'/verify-upi',{method:'PATCH',body:JSON.stringify({receipt_verified:true})});await load()}));card.append(pay)}card.append(row);target.append(card)}if(!activeOrders.length)target.append(txt('p','No active kitchen orders.'))}
 function renderStaff(requests){$('staff').replaceChildren();const activeRequests=requests.filter(r=>r.status!=='completed');const now=new Set(activeRequests.filter(r=>r.status==='open').map(r=>r.id));if(lastStaff&&[...now].some(x=>!lastStaff.has(x)))sounds();lastStaff=now;
 for(const r of activeRequests){const card=tile();cardHeading(card,'Table '+r.table_number);line(card,r.request_type.toUpperCase()+' · '+r.status);line(card,new Date(r.created_at).toLocaleString('en-IN'));const next=r.status==='open'?'acknowledged':'completed';card.append(action(next==='acknowledged'?'Acknowledge':'Complete',async()=>{await api('/api/admin/v2/staff-requests/'+r.id,{method:'PATCH',body:JSON.stringify({status:next})});await load()}));$('staff').append(card)}if(!activeRequests.length)$('staff').append(txt('p','No open staff requests.'))}
 function renderMenu(items){$('menu').replaceChildren();for(const item of items){const card=tile();cardHeading(card,item.name);const row=txt('div','');row.className='actions';const price=txt('input','');price.type='number';price.min=0;price.step='.01';price.value=item.price;price.setAttribute('aria-label','Price for '+item.name);const check=txt('input','');check.type='checkbox';check.checked=item.is_available;check.setAttribute('aria-label','Available '+item.name);row.append(txt('span','₹'),price,txt('span','Available'),check,action('Save',async()=>{await api('/api/admin/v2/menu/'+item.id,{method:'PATCH',body:JSON.stringify({price:Number(price.value),is_available:check.checked})});msg('Saved '+item.name)}));card.append(row);$('menu').append(card)}}
@@ -111,10 +219,10 @@ function renderStock(items){$('stock').replaceChildren();for(const item of items
 function renderSales(summary,orders){salesRows=summary.orders||[];$('stats').replaceChildren();for(const [label,v] of [['Date',summary.date],['Orders',summary.total_orders+(summary.truncated?' (first 1000)':'')],['Verified payments',summary.paid_orders],['Paid revenue',money(summary.verified_revenue)],['Pending payments',money(summary.pending_amount)]]){const card=tile();card.append(txt('small',label),txt('h2',v));$('stats').append(card)}
 $('counter').replaceChildren();for(const o of orders.filter(x=>x.payment_method==='counter'&&x.payment_status==='pending')){const c=tile();cardHeading(c,'Order #'+o.order_number+' · Table '+o.table_number);line(c,money(o.total_amount));c.append(action('Confirm cash received',async()=>{if(!confirm('Have you personally verified the complete payment was received?'))return;await api('/api/admin/v2/orders/'+o.id+'/confirm-counter',{method:'PATCH',body:JSON.stringify({verified:true})});await load()}));$('counter').append(c)}if(!$('counter').childElementCount)$('counter').append(txt('p','No pending counter payments.'))}
 function renderFeedback(items){$('feedback').replaceChildren();for(const f of items){const c=tile();cardHeading(c,'★'.repeat(f.rating));line(c,f.comment||'(No comment)');line(c,new Date(f.created_at).toLocaleString('en-IN'));$('feedback').append(c)}if(!items.length)$('feedback').append(txt('p','No feedback yet.'))}
-async function load(){if(!password||busy||document.hidden)return;busy=true;const gen=generation;try{const endpoint={overview:['/api/admin/v2/orders','/api/admin/v2/summary','/api/admin/v2/inventory','/api/admin/v2/staff-requests','/api/admin/v2/feedback'],orders:['/api/admin/v2/orders'],staff:['/api/admin/v2/staff-requests'],menu:['/api/admin/v2/menu'],stock:['/api/admin/v2/inventory'],sales:['/api/admin/v2/summary','/api/admin/v2/orders'],feedback:['/api/admin/v2/feedback'],settings:['/api/admin/v2/settings']}[active];const data=await Promise.all(endpoint.map(x=>api(x)));if(gen!==generation)return;
-if(active==='overview')showOverview(data[0].orders||[],data[1],data[2].items||[],data[3].requests||[],data[4].feedback||[]);if(active==='orders')renderOrders(data[0].orders||[]);if(active==='staff')renderStaff(data[0].requests||[]);if(active==='menu')renderMenu(data[0].items||[]);if(active==='stock')renderStock(data[0].items||[]);if(active==='sales')renderSales(data[0],data[1].orders||[]);if(active==='feedback')renderFeedback(data[0].feedback||[]);if(active==='settings')$('reviewUrl').value=(data[0].settings||[]).find(x=>x.key==='google_review_url')?.value||'';
-$('updated').textContent='Updated '+new Date().toLocaleTimeString('en-IN');msg('')}catch(e){if(gen===generation)msg(e.message+' — data may be out of date.');throw e}finally{busy=false}}
-$('login').onsubmit=async e=>{e.preventDefault();password=$('password').value;try{await load();$('password').value='';$('login').hidden=true;$('app').hidden=false;timer=setInterval(()=>{if(active==='overview'||active==='orders'||active==='staff'||active==='sales')load().catch(()=>{})},5000)}catch(e){password=''}};
+async function load(){if(!password||busy||document.hidden)return;busy=true;const gen=generation,selected=active;try{const endpoint={overview:['/api/admin/v2/orders','/api/admin/v2/summary','/api/admin/v2/inventory','/api/admin/v2/staff-requests','/api/admin/v2/feedback'],orders:['/api/admin/v2/orders'],kitchen:['/api/admin/v2/orders'],tables:['/api/admin/v2/orders'],staff:['/api/admin/v2/staff-requests'],menu:['/api/admin/v2/menu'],stock:['/api/admin/v2/inventory'],sales:['/api/admin/v2/summary','/api/admin/v2/orders'],feedback:['/api/admin/v2/feedback'],settings:['/api/admin/v2/settings']}[active];const data=await Promise.all(endpoint.map(x=>api(x)));if(gen!==generation||selected!==active)return;
+if(active==='overview')showOverview(data[0].orders||[],data[1],data[2].items||[],data[3].requests||[],data[4].feedback||[]);if(active==='orders')renderOrders(data[0].orders||[]);if(active==='kitchen')renderOrders(data[0].orders||[],'kitchenOrders');if(active==='tables')renderTables(data[0].orders||[]);if(active==='staff')renderStaff(data[0].requests||[]);if(active==='menu')renderMenu(data[0].items||[]);if(active==='stock')renderStock(data[0].items||[]);if(active==='sales')renderSales(data[0],data[1].orders||[]);if(active==='feedback')renderFeedback(data[0].feedback||[]);if(active==='settings')$('reviewUrl').value=(data[0].settings||[]).find(x=>x.key==='google_review_url')?.value||'';
+$('updated').textContent='Updated '+new Date().toLocaleTimeString('en-IN');msg('')}catch(e){if(gen===generation)msg(e.message+' — data may be out of date.');throw e}finally{busy=false;if(queuedTab){queuedTab=false;load().catch(()=>{})}}}
+$('login').onsubmit=async e=>{e.preventDefault();password=$('password').value;try{await load();$('password').value='';$('login').hidden=true;$('app').hidden=false;timer=setInterval(()=>{if(active==='overview'||active==='orders'||active==='kitchen'||active==='staff'||active==='sales'||active==='tables')load().catch(()=>{})},5000)}catch(e){password=''}};
 $('refresh').onclick=()=>load().catch(()=>{});
 $('sound').onclick=async()=>{soundCtx ||= new(window.AudioContext||window.webkitAudioContext)();await soundCtx.resume();sounds();$('sound').textContent='Alerts enabled'};
 $('logout').onclick=()=>{generation++;clearInterval(timer);timer=null;password='';lastOrders=null;lastStaff=null;salesRows=[];$('app').hidden=true;$('login').hidden=false;msg('');location.reload()};
