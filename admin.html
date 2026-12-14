@@ -139,10 +139,76 @@ main{padding:14px 20px 112px}
 .mobile-more button{background:#302019;border:1px solid #634431;text-align:left}
 }
 @media(max-width:420px){main{padding:13px 12px 110px}.figma-grid{gap:14px}.overview-recent{min-height:300px}.kpi{padding:14px 12px}.kpi-icon{font-size:15px}.kpi-value{font-size:22px}.panel{padding:15px}.panel .data-table{font-size:11px}.panel .data-table td,.panel .data-table th{padding:10px 4px}.overview-metrics{gap:8px}.mini{padding:12px 5px}.mini strong{font-size:1.4rem}}
+
+/* BOHO Glass Edition: new motion treatment based on latest espresso/copper Figma palette.
+   Performance: gradient animation limited to non-layout effects; reduced-motion respected. */
+:root{--glass-bg:rgba(48,32,25,.67);--glass-border:rgba(242,198,157,.21);--glass-light:rgba(255,233,203,.055);--soft-shadow:0 20px 75px rgba(9,5,4,.24)}
+body{background:#1b120e;isolation:isolate}
+.ambient-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 17% 9%,rgba(196,134,90,.14),transparent 43%),radial-gradient(ellipse at 85% 79%,rgba(133,83,53,.18),transparent 38%),linear-gradient(155deg,#1b120e 0%,#261810 45%,#110b09 100%)}
+.ambient-orb{position:absolute;border-radius:50%;filter:blur(38px);opacity:.43;will-change:transform;animation:ambientDrift 21s ease-in-out infinite alternate}
+.orb-one{width:38vw;height:38vw;min-width:320px;min-height:320px;left:-13%;top:-18%;background:radial-gradient(circle,rgba(222,156,105,.33),transparent 69%)}
+.orb-two{width:43vw;height:43vw;min-width:350px;min-height:350px;right:-16%;top:18%;background:radial-gradient(circle,rgba(242,198,157,.18),transparent 65%);animation-delay:-8s;animation-duration:27s}
+.orb-three{width:35vw;height:35vw;min-width:270px;min-height:270px;left:24%;bottom:-25%;background:radial-gradient(circle,rgba(126,72,41,.22),transparent 70%);animation-delay:-14s;animation-duration:31s}
+@keyframes ambientDrift{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(5%,7%,0) scale(1.12)}}
+header{background:rgba(29,19,15,.65);border-bottom:1px solid var(--glass-border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.sidebar{background:linear-gradient(155deg,rgba(36,22,16,.85),rgba(26,16,13,.82));border-color:var(--glass-border);box-shadow:inset -1px 0 rgba(255,231,207,.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.panel,.tile,.kpi,.mini,.toolbar,.sidebar .brandmark{background:linear-gradient(145deg,rgba(73,47,33,.58),rgba(36,24,19,.73));border:1px solid var(--glass-border);box-shadow:var(--soft-shadow),inset 0 1px 0 var(--glass-light);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.panel,.tile,.kpi,.mini{transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease,background .22s ease}
+.panel:hover,.tile:hover,.kpi:hover{border-color:rgba(242,198,157,.42);box-shadow:0 18px 55px rgba(14,7,4,.28),inset 0 1px 0 rgba(255,239,219,.11)}
+.kpi:hover{transform:translateY(-3px)}
+nav#tabs button{transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+nav#tabs button:hover{transform:translateX(3px);background:rgba(133,83,53,.35)}
+nav#tabs button[aria-selected=true]{background:linear-gradient(115deg,rgba(133,83,53,.92),rgba(196,134,90,.82));border:1px solid rgba(242,198,157,.58);box-shadow:inset 0 1px 0 rgba(255,227,198,.12),0 7px 22px rgba(124,65,31,.19)}
+.brand-icon{background:linear-gradient(145deg,#de9c69,#93603f);box-shadow:0 5px 26px rgba(222,156,105,.22)}
+input,select,textarea{background:rgba(26,15,12,.54);color:#f4f9ff;border:1px solid rgba(242,198,157,.31)}
+input:focus,select:focus,textarea:focus{border-color:#f2c69d;box-shadow:0 0 0 3px rgba(222,156,105,.15)}
+button:not(.password-toggle):not(.secondary){background:linear-gradient(120deg,#b77a50,#de9c69);border-color:#da9b6d;box-shadow:0 6px 18px rgba(150,81,45,.13)}
+button:not(.password-toggle):not(.secondary):hover{box-shadow:0 8px 25px rgba(222,156,105,.25)}
+button.secondary{background:rgba(79,51,34,.35);border-color:rgba(242,198,157,.28)}
+.table-scroll{border-radius:10px}
+.data-table tbody tr{transition:background .16s ease}
+.data-table tbody tr:hover{background:rgba(222,156,105,.08)}
+.pane:not([hidden]){animation:revealPane .35s ease both}
+@keyframes revealPane{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.glass-login{position:relative;margin:clamp(55px,10vh,140px) auto 0!important;padding:38px 38px 29px!important;width:min(100%,480px);max-width:480px!important;background:linear-gradient(145deg,rgba(77,48,32,.68),rgba(32,21,16,.68))!important;border:1px solid rgba(242,198,157,.33)!important;border-radius:24px!important;box-shadow:0 28px 90px rgba(8,4,2,.36),inset 0 1px 0 rgba(255,234,215,.09)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;text-align:left;animation:loginReveal .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes loginReveal{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.login-emblem{width:55px;height:55px;border-radius:17px;display:grid;place-items:center;font-size:28px;color:#fff4e9;background:linear-gradient(135deg,#bb7950,#eab083);box-shadow:0 10px 25px rgba(222,156,105,.2);margin-bottom:24px}
+.login-kicker{font-size:10px!important;letter-spacing:.18em;color:#e2b188!important;font-weight:750;margin:0 0 9px!important}
+.glass-login h2{font-size:clamp(26px,3.5vw,33px)!important;line-height:1.2;letter-spacing:-.045em;margin:0 0 10px!important;color:#fff4ea}
+.login-description{color:#d2b6a2;font-size:14px;line-height:1.5;margin:0 0 28px}
+.login-label{font-size:12px;font-weight:700;color:#f2c69d;margin:0 0 10px;display:block}
+.password-row{display:flex;align-items:stretch;position:relative;width:100%}
+.password-row input{width:100%!important;min-height:50px;padding:12px 70px 12px 15px;border-radius:11px!important;background:rgba(20,12,9,.51);outline:none}
+.password-row input:focus{outline:2px solid #de9c69;outline-offset:2px}
+.password-row input::placeholder{color:#bca08b}
+.password-toggle{position:absolute;right:7px;top:6px;height:38px;min-height:38px;min-width:55px;font-weight:650;padding:4px 8px;background:transparent!important;border:none!important;box-shadow:none!important;color:#f2c69d!important;font-size:12px}
+.password-toggle:hover{color:#fff!important}
+.login-submit{width:100%;min-height:50px;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:11px;border-radius:12px;font-size:14px;font-weight:750;color:#26150e!important}
+.login-submit span{font-size:20px;line-height:1}
+.login-footnote{text-align:center;color:#d2b6a2;font-size:11px;margin:23px 0 0}
+.login-footnote span{color:#f2c69d}
+body:has(#login:not([hidden])) header{background:transparent;border-bottom:none;padding:26px 32px;min-height:88px}
+body:has(#login:not([hidden])) header h1{font-size:1.35rem}
+body:has(#login:not([hidden])) header p{font-size:.8rem}
+body:has(#login:not([hidden])) .footer-credit{margin-top:48px;color:#b59a85}
+body:has(#login:not([hidden])) main{padding-top:0}
+.mobile-bottom{background:rgba(35,21,15,.89);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:var(--glass-border)}
+@media(max-width:780px){header{background:rgba(29,19,15,.68)}.glass-login{margin:clamp(34px,7vh,100px) auto 0!important;padding:28px 22px 25px!important}body:has(#login:not([hidden])) header{padding:22px 16px;min-height:auto}.panel:hover,.tile:hover,.kpi:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.ambient-orb,.glass-login,.pane:not([hidden]){animation:none!important}.panel,.tile,.kpi,nav#tabs button{transition:none!important}nav#tabs button:hover,.kpi:hover{transform:none!important}}
+@media not (prefers-reduced-motion:reduce){@supports not (backdrop-filter:blur(2px)){.glass-login{background:rgba(48,32,25,.96)!important}.panel,.tile,.kpi,.mini{background:rgba(48,32,25,.95)}}}
 </style></head>
-<body><header><h1>BOHO Unplugged</h1><p>Restaurant Management Dashboard · Real-time restaurant operations</p></header>
+<body><div class="ambient-layer" aria-hidden="true"><div class="ambient-orb orb-one"></div><div class="ambient-orb orb-two"></div><div class="ambient-orb orb-three"></div></div><header><h1>BOHO Unplugged</h1><p>Restaurant Management Dashboard · Real-time restaurant operations</p></header>
 <main>
-<form id="login" class="panel"><h2>Owner / staff sign in</h2><div class="actions"><input id="password" type="password" autocomplete="current-password" placeholder="Dashboard password" required><button>Sign in</button></div><p class="muted">Use the existing dashboard password. Keep it private.</p></form>
+<form id="login" class="panel glass-login">
+<div class="login-emblem" aria-hidden="true">✦</div>
+<p class="login-kicker">BOHO UNPLUGGED · CONTROL CENTER</p>
+<h2>Welcome back</h2>
+<p class="login-description">Secure access to your restaurant operations.</p>
+<label for="password" class="login-label">Dashboard password</label>
+<div class="password-row"><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button id="togglePassword" type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">Show</button></div>
+<button class="login-submit" type="submit">Access dashboard <span aria-hidden="true">→</span></button>
+<p class="login-footnote"><span aria-hidden="true">◈</span> Private owner and staff access</p>
+</form>
 <p id="message" role="status"></p>
 <section id="app" hidden><div class="workspace"><aside class="sidebar"><div class="brandmark"><div class="brand-icon" aria-hidden="true">✦</div><div><strong>BOHO</strong><small>UNPLUGGED</small></div></div><div class="sidebar-title">WORKSPACE</div><nav id="tabs" aria-label="Dashboard sections"></nav></aside><div class="content"><div class="actions toolbar"><span class="toolbar-label">Owner control center</span><button id="sound" class="secondary">Enable alerts</button><button id="refresh" class="secondary">Refresh</button><button id="logout" class="secondary">Sign out</button><span class="muted" id="updated"></span></div>
 <section id="pane-overview" class="pane">
@@ -222,6 +288,7 @@ function renderFeedback(items){$('feedback').replaceChildren();for(const f of it
 async function load(){if(!password||busy||document.hidden)return;busy=true;const gen=generation,selected=active;try{const endpoint={overview:['/api/admin/v2/orders','/api/admin/v2/summary','/api/admin/v2/inventory','/api/admin/v2/staff-requests','/api/admin/v2/feedback'],orders:['/api/admin/v2/orders'],kitchen:['/api/admin/v2/orders'],tables:['/api/admin/v2/orders'],staff:['/api/admin/v2/staff-requests'],menu:['/api/admin/v2/menu'],stock:['/api/admin/v2/inventory'],sales:['/api/admin/v2/summary','/api/admin/v2/orders'],feedback:['/api/admin/v2/feedback'],settings:['/api/admin/v2/settings']}[active];const data=await Promise.all(endpoint.map(x=>api(x)));if(gen!==generation||selected!==active)return;
 if(active==='overview')showOverview(data[0].orders||[],data[1],data[2].items||[],data[3].requests||[],data[4].feedback||[]);if(active==='orders')renderOrders(data[0].orders||[]);if(active==='kitchen')renderOrders(data[0].orders||[],'kitchenOrders');if(active==='tables')renderTables(data[0].orders||[]);if(active==='staff')renderStaff(data[0].requests||[]);if(active==='menu')renderMenu(data[0].items||[]);if(active==='stock')renderStock(data[0].items||[]);if(active==='sales')renderSales(data[0],data[1].orders||[]);if(active==='feedback')renderFeedback(data[0].feedback||[]);if(active==='settings')$('reviewUrl').value=(data[0].settings||[]).find(x=>x.key==='google_review_url')?.value||'';
 $('updated').textContent='Updated '+new Date().toLocaleTimeString('en-IN');msg('')}catch(e){if(gen===generation)msg(e.message+' — data may be out of date.');throw e}finally{busy=false;if(queuedTab){queuedTab=false;load().catch(()=>{})}}}
+$('togglePassword').onclick=()=>{const field=$('password');const reveal=field.type==='password';field.type=reveal?'text':'password';$('togglePassword').textContent=reveal?'Hide':'Show';$('togglePassword').setAttribute('aria-label',reveal?'Hide password':'Show password');$('togglePassword').setAttribute('aria-pressed',String(reveal));};
 $('login').onsubmit=async e=>{e.preventDefault();password=$('password').value;try{await load();$('password').value='';$('login').hidden=true;$('app').hidden=false;timer=setInterval(()=>{if(active==='overview'||active==='orders'||active==='kitchen'||active==='staff'||active==='sales'||active==='tables')load().catch(()=>{})},5000)}catch(e){password=''}};
 $('refresh').onclick=()=>load().catch(()=>{});
 $('sound').onclick=async()=>{soundCtx ||= new(window.AudioContext||window.webkitAudioContext)();await soundCtx.resume();sounds();$('sound').textContent='Alerts enabled'};
